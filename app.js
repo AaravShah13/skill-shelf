@@ -114,7 +114,10 @@
       status.textContent = "Thanks! Your request was sent.";
       status.classList.add("ok");
     } catch (err) {
-      status.textContent = "Sorry, that didn't send. Please try again in a minute.";
+      const msg = String((err && err.message) || "");
+      status.textContent = /activat/i.test(msg)
+        ? "Almost ready! This form is waiting for the site owner to activate it. Please try again later."
+        : "Sorry, that didn't send" + (msg && !/^\d+$/.test(msg) ? ": " + msg : ".") + " Please try again in a minute.";
       status.classList.add("err");
       console.error(err);
     } finally {
