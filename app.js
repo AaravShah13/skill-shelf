@@ -79,14 +79,14 @@
     e.preventDefault();
     status.className = "status";
     const data = Object.fromEntries(new FormData(form));
-    if (data._honey) return; // bot
+    if (data.botcheck) return; // bot
     if (!data.skill.trim() || !data.details.trim()) {
       status.textContent = "Please fill in the skill idea and what it should do.";
       status.classList.add("err");
       return;
     }
-    if (!config.requestEmail || config.requestEmail.includes("YOUR_EMAIL")) {
-      status.textContent = "The site owner hasn't set up their email yet (config.js).";
+    if (!config.web3formsKey) {
+      status.textContent = "The site owner hasn't set up the request form yet (config.js).";
       status.classList.add("err");
       return;
     }
@@ -94,13 +94,14 @@
     btn.disabled = true;
     status.textContent = "Sending…";
     try {
-      const res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(config.requestEmail), {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          _subject: "New skill request: " + data.skill,
-          _template: "table",
-          _replyto: data.email || undefined,
+          access_key: config.web3formsKey,
+          subject: "New skill request: " + data.skill,
+          from_name: (config.siteName || "Skill Shelf") + " request form",
+          replyto: data.email || undefined,
           "Skill idea": data.skill,
           "What it should do": data.details,
           Category: data.category,
@@ -109,16 +110,13 @@
         }),
       });
       const json = await res.json().catch(() => ({}));
-      if (!res.ok || json.success === "false" || json.success === false) throw new Error(json.message || res.status);
+      if (!res.ok || !json.success) throw new Error(json.message || res.status);
       form.reset();
       status.textContent = "Thanks! Your request was sent.";
       status.classList.add("ok");
     } catch (err) {
       const msg = String((err && err.message) || "");
-      status.textContent = /activat/i.test(msg)
-        ? "Almost ready! This form is waiting for the site owner to activate it. Please try again later."
-        : "Sorry, that didn't send" + (msg && !/^\d+$/.test(msg) ? ": " + msg : ".") + " Please try again in a minute.";
-      status.classList.add("err");
+      status.textContent = "Sorry, that didn't send" + (msg && !/^\d+$/.test(msg) ? ": " + msg.replace(/[.!]?$/, ".") : ".") + " Please try again in a minute.";
       console.error(err);
     } finally {
       btn.disabled = false;
