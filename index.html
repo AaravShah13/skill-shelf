@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skill Shelf: free Claude skills to download</title>
+  <meta name="description" content="Free, ready-to-use Claude skills. Download, upload to Claude, done. Request the skill you want next.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#"><span class="logo">✳</span> <span id="site-name">Skill Shelf</span></a>
+      <nav>
+        <a href="#skills">Skills</a>
+        <a href="#how">How to install</a>
+        <a href="#request" class="btn btn-small">Request a skill</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <h1>Free skills that teach Claude new tricks.</h1>
+      <p class="lead">Download a skill, upload it to Claude, and it knows how to do that task your way from then on. Don't see what you need? <a href="#request">Ask for it</a> and I'll build it.</p>
+    </section>
+
+    <section id="skills" class="wrap">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search skills…" aria-label="Search skills">
+        <div id="filters" class="filters" role="group" aria-label="Filter by category"></div>
+      </div>
+      <p id="count" class="muted"></p>
+      <div id="grid" class="grid"></div>
+      <p id="empty" class="empty" hidden>No skills match that. <a href="#request">Request it instead →</a></p>
+    </section>
+
+    <section id="how" class="wrap how">
+      <h2>How to install a skill</h2>
+      <ol class="steps">
+        <li><strong>Download</strong> the skill's <code>.zip</code> file from this site.</li>
+        <li><strong>Claude.ai or the Claude app:</strong> open <em>Settings → Capabilities → Skills</em>, choose <em>Upload skill</em>, and pick the zip.</li>
+        <li><strong>Claude Code:</strong> unzip it into <code>~/.claude/skills/</code> (for all projects) or <code>.claude/skills/</code> inside a project.</li>
+        <li><strong>Use it.</strong> Just ask normally, e.g. “write a commit message for this diff”. Claude loads the skill when it fits.</li>
+      </ol>
+    </section>
+
+    <section id="request" class="wrap request">
+      <div class="request-card">
+        <h2>Request a skill</h2>
+        <p class="muted">Tell me what you want Claude to be able to do. I read every request and build the popular ones.</p>
+        <form id="request-form" novalidate>
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+          <div class="row">
+            <label>Your name <span class="opt">(optional)</span>
+              <input name="name" type="text" maxlength="80">
+            </label>
+            <label>Your email <span class="opt">(optional, so I can tell you when it's ready)</span>
+              <input name="email" type="email" maxlength="120">
+            </label>
+          </div>
+          <label>Skill idea <span class="req">*</span>
+            <input name="skill" type="text" required maxlength="120" placeholder="e.g. Instagram caption writer">
+          </label>
+          <label>What should it do? <span class="req">*</span>
+            <textarea name="details" required rows="5" maxlength="3000" placeholder="Describe the task, what you'd give Claude, and what you'd want back."></textarea>
+          </label>
+          <label>Category
+            <select name="category">
+              <option>Coding</option><option>Writing</option><option>Productivity</option>
+              <option>Career</option><option>Learning</option><option>Business</option>
+              <option>Creative</option><option selected>Other</option>
+            </select>
+          </label>
+          <button type="submit" class="btn">Send request</button>
+          <p id="form-status" class="status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot muted">
+    <p>Skills are free to use and modify. Not affiliated with Anthropic.</p>
+  </footer>
+
+  <dialog id="preview">
+    <div class="dialog-head">
+      <h3 id="preview-title"></h3>
+      <button class="close" aria-label="Close" onclick="this.closest('dialog').close()">✕</button>
+    </div>
+    <pre id="preview-body"></pre>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="skills-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
