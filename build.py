@@ -45,6 +45,15 @@ def frontmatter(text):
     return data
 
 
+def bump_versions():
+    """Make browsers load the newest files after each update."""
+    import time
+    index = ROOT / "index.html"
+    v = time.strftime("%Y%m%d%H%M")
+    html = re.sub(r'((?:href|src)="(?:style\.css|config\.js|skills-data\.js|app\.js))(\?v=\d+)?"', r'\1?v=' + v + '"', index.read_text(encoding="utf-8"))
+    index.write_text(html, encoding="utf-8")
+
+
 def main():
     DOWNLOADS.mkdir(exist_ok=True)
     for old in DOWNLOADS.glob("*.zip"):
@@ -77,6 +86,7 @@ def main():
         f"window.SKILLS = {json.dumps(items, indent=2)};\n",
         encoding="utf-8",
     )
+    bump_versions()
     print(f"Built {len(items)} skills.")
 
 
