@@ -26,6 +26,10 @@ CATEGORIES = {
     "meeting-notes-summarizer": "Productivity",
     "resume-tailor": "Career",
     "study-flashcards": "Learning",
+    "text-summarizer": "Productivity",
+    "proofreader": "Writing",
+    "simple-explainer": "Learning",
+    "task-planner": "Productivity",
 }
 
 

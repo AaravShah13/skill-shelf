@@ -41,12 +41,28 @@ window.SKILLS = [
     "source": "skills/meeting-notes-summarizer/SKILL.md"
   },
   {
+    "name": "proofreader",
+    "title": "Proofreader",
+    "description": "Fixes spelling, grammar, punctuation and awkward wording while keeping the writer's voice. Use when the user asks to proofread, check, fix, correct, or clean up any text such as essays, posts, messages, or documents.",
+    "category": "Writing",
+    "download": "downloads/proofreader.zip",
+    "source": "skills/proofreader/SKILL.md"
+  },
+  {
     "name": "resume-tailor",
     "title": "Resume Tailor",
     "description": "Tailors a resume to a specific job description by matching keywords, rewriting bullet points with impact and metrics, and flagging gaps. Use when the user shares a resume and a job posting, or asks to improve resume bullets.",
     "category": "Career",
     "download": "downloads/resume-tailor.zip",
     "source": "skills/resume-tailor/SKILL.md"
+  },
+  {
+    "name": "simple-explainer",
+    "title": "Simple Explainer",
+    "description": "Explains any topic, concept or jargon in simple, clear language with an everyday analogy and an example, at the level the user asks for (like I'm 5, beginner, or student). Use when the user asks what something is, how it works, to explain simply, or says they don't understand.",
+    "category": "Learning",
+    "download": "downloads/simple-explainer.zip",
+    "source": "skills/simple-explainer/SKILL.md"
   },
   {
     "name": "sql-explainer",
@@ -63,5 +79,21 @@ window.SKILLS = [
     "category": "Learning",
     "download": "downloads/study-flashcards.zip",
     "source": "skills/study-flashcards/SKILL.md"
+  },
+  {
+    "name": "task-planner",
+    "title": "Task Planner",
+    "description": "Turns a goal, project, or messy to-do list into a clear, prioritized step-by-step plan with time estimates. Use when the user asks for a plan, schedule, to-do list, study plan, or help organizing what to do and in what order.",
+    "category": "Productivity",
+    "download": "downloads/task-planner.zip",
+    "source": "skills/task-planner/SKILL.md"
+  },
+  {
+    "name": "text-summarizer",
+    "title": "Text Summarizer",
+    "description": "Summarizes articles, documents, PDFs, long messages or videos' transcripts into a short, accurate summary at the length the user wants. Use when the user asks to summarize, shorten, give the gist, TL;DR, or key points of something.",
+    "category": "Productivity",
+    "download": "downloads/text-summarizer.zip",
+    "source": "skills/text-summarizer/SKILL.md"
   }
 ];
